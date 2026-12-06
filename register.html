@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkyBot Register</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #071b50, #0878c9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 35px;
+            width: 320px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0878c9;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        a { color: #0878c9; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>☁ SkyBot</h1>
+    <h2>Create Account</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="name"
+               placeholder="Enter Name" required>
+
+        <input type="email" name="email"
+               placeholder="Enter Email" required>
+
+        <input type="password" name="password"
+               placeholder="Create Password (8 characters minimum)"
+               minlength="8" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already registered? <a href="/login">Login here</a></p>
+</div>
+</body>
+</html>

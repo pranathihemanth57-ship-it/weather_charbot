@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBot - AI Weather Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌤 SkyBot</div>
+    <div class="nav-right">AI WEATHER ASSISTANT 🌍</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <p class="tag">YOUR PERSONAL WEATHER ASSISTANT</p>
+        <h1>Explore the Weather <span>Anywhere.</span></h1>
+        <p>Ask me anything about weather around the world.</p>
+    </section>
+
+    <section class="dashboard">
+        <div class="weather-card">
+            <p>🌡 Temperature</p>
+            <h2 id="temperature">--°C</h2>
+        </div>
+
+        <div class="weather-card">
+            <p>💧 Humidity</p>
+            <h2 id="humidity">--%</h2>
+        </div>
+
+        <div class="weather-card">
+            <p>💨 Wind Speed</p>
+            <h2 id="wind">-- km/h</h2>
+        </div>
+
+        <div class="weather-card">
+            <p>☁ Condition</p>
+            <h2 id="condition">--</h2>
+        </div>
+    </section>
+
+    <section class="chat-section">
+        <div class="chat-heading">
+            <div>
+                <h2>💬 Weather Chatbot</h2>
+                <p>Ask your weather questions here</p>
+            </div>
+            <span class="online">● Online</span>
+        </div>
+
+        <div id="chatbox" class="chatbox">
+            <div class="message bot">
+                Hello! 👋 I'm SkyBot, your weather assistant.
+                <br><br>
+                Ask me about any city, state or country!
+            </div>
+        </div>
+
+        <div class="suggestions">
+            <button onclick="suggest('What is the weather in Bengaluru?')">
+                🌤 Bengaluru
+            </button>
+            <button onclick="suggest('Will it rain tomorrow in Delhi?')">
+                🌧 Rain forecast
+            </button>
+            <button onclick="suggest('Give me the 7 day forecast in London')">
+                📅 7-day forecast
+            </button>
+        </div>
+
+        <div class="input-area">
+            <input
+                id="question"
+                type="text"
+                placeholder="Ask anything about weather..."
+                onkeydown="if(event.key === 'Enter') sendMessage()"
+            >
+            <button class="voice-btn" onclick="startVoice()" title="Speak">
+                🎤
+            </button>
+            <button class="send-btn" onclick="sendMessage()">
+                Send ➤
+            </button>
+        </div>
+    </section>
+
+    <section class="forecast-section">
+        <h2>📊 7-Day Weather Forecast</h2>
+        <p>Forecast for your searched location</p>
+        <canvas id="weatherChart"></canvas>
+        <div id="forecastList" class="forecast-list">
+            Search a city to view the forecast.
+        </div>
+    </section>
+
+    <section class="alerts">
+        <h2>⚠️ Weather Alerts & Conditions</h2>
+        <p id="alertText">
+            Search for a location to see weather condition warnings.
+        </p>
+        <small>
+            These are automatic weather indicators, not official
+            government emergency alerts.
+        </small>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SkyBot | AI Weather Information Chatbot</p>
+    <p>Weather data powered by Open-Meteo</p>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
